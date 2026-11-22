@@ -1,6 +1,8 @@
+'use client';
+
 import React from 'react';
 import { Tile as TileType } from '@2048/core';
-import { Tile } from './Tile.js';
+import { Tile } from './Tile';
 
 interface BoardProps {
   tiles: TileType[];

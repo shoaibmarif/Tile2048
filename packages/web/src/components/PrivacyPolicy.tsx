@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect } from 'react';
+import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, Lock, EyeOff, Database } from 'lucide-react';
 
 export const PrivacyPolicy: React.FC = () => {
@@ -26,13 +29,13 @@ export const PrivacyPolicy: React.FC = () => {
 
   return (
     <article className="w-full max-w-3xl mx-auto py-8 px-4 text-slate-800 dark:text-slate-200">
-      <a
+      <Link
         href="/"
         className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-600 mb-8 transition-colors"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Tile 2048</span>
-      </a>
+      </Link>
 
       <header className="mb-8">
         <div className="flex items-center gap-2 text-emerald-500 mb-2">

@@ -6,13 +6,13 @@ import {
   GameStatus,
   GameSnapshot,
   Position,
-} from './types.js';
+} from './types';
 import {
   createEmptyGrid,
   cloneGrid,
   hasValidMoves,
   getHighestTile,
-} from './board.js';
+} from './board';
 
 let tileIdCounter = 0;
 function generateTileId(): string {
@@ -394,6 +394,13 @@ export class Game2048 {
       canUndo: this.history.length > 0,
       historyLength: this.history.length,
     };
+  }
+
+  /**
+   * Updates best score
+   */
+  public setBestScore(score: number): void {
+    this.bestScore = Math.max(this.bestScore, score);
   }
 
   /**

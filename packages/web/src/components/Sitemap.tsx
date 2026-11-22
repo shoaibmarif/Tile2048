@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect } from 'react';
+import Link from 'next/link';
 import {
   ArrowLeft,
   Map,
@@ -172,13 +175,13 @@ export const Sitemap: React.FC = () => {
     <article className="w-full max-w-4xl mx-auto py-8 px-4 text-slate-800 dark:text-slate-200">
       {/* Top Navigation */}
       <div className="flex items-center justify-between mb-8">
-        <a
+        <Link
           href="/"
           className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-600 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Tile 2048</span>
-        </a>
+        </Link>
 
         <a
           href="/sitemap.xml"
@@ -255,13 +258,13 @@ export const Sitemap: React.FC = () => {
 
       {/* Return Button */}
       <div className="text-center">
-        <a
+        <Link
           href="/"
           className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm shadow-md shadow-amber-500/20 transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Return to Tile 2048</span>
-        </a>
+        </Link>
       </div>
     </article>
   );

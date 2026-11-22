@@ -5,7 +5,7 @@ A production-ready, high-performance monorepo for **Tile 2048** ([tile2048.netli
 ## Structure
 
 - **`packages/core`**: Zero-dependency, platform-agnostic TypeScript 2048 game engine with move validation, non-cascading merge mechanics, undo stack, board size flexibility (3x3 to 6x6), and an Expectimax / heuristic AI hint solver with Vitest unit test suite.
-- **`packages/web`**: High-performance React 19 + Vite + Tailwind CSS web application optimized for 100/100 Lighthouse performance, responsive touch gestures, dark/classic/neon themes, synthesized Web Audio sound effects, and Google Search SEO compliance (Rule A Favicons, Rule B Schema.org, Rule C Zero-FOUC noscript, Rule D Privacy meta).
+- **`packages/web`**: High-performance React 19 + Next.js (App Router) + Tailwind CSS web application with static export pre-rendering for 100/100 Lighthouse performance, responsive touch gestures, dark/classic/neon themes, synthesized Web Audio sound effects, and Google Search SEO compliance (Rule A Favicons, Rule B Schema.org, Rule C Zero-FOUC noscript, Rule D Privacy meta).
 - **`packages/extension`**: Manifest V3 Google Chrome Extension with popup interface (play offline anytime with auto-save) and background service worker with context menus.
 - **`scripts/build-favicons.mjs`**: Automated headless Chrome icon generation script producing all PNG sizes and multi-size `.ico`.
 

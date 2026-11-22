@@ -12,6 +12,8 @@
     "build:ext": "npm run build --workspace=@2048/extension",
     "build:favicons": "node scripts/build-favicons.mjs",
     "build": "npm run build --workspaces --if-present",
+    "start": "npm run start:web",
+    "start:web": "npm run start --workspace=@2048/web",
     "test": "vitest run packages/core"
   },
   "devDependencies": {

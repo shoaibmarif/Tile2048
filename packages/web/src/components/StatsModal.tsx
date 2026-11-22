@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { X, Trophy, Hash, RotateCcw, Flame, CheckCircle, Activity } from 'lucide-react';
 import { GameStats } from '@2048/core';

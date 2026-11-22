@@ -1,5 +1,5 @@
-import { Grid, MoveDirection, AIHint } from './types.js';
-import { moveGrid, getEmptyCells, getHighestTile } from './board.js';
+import { Grid, MoveDirection, AIHint } from './types';
+import { moveGrid, getEmptyCells, getHighestTile } from './board';
 
 const DIRECTIONS: MoveDirection[] = ['UP', 'DOWN', 'LEFT', 'RIGHT'];
 

@@ -1,4 +1,4 @@
-import { Grid, Position, MoveDirection, MoveResult } from './types.js';
+import { Grid, Position, MoveDirection, MoveResult } from './types';
 
 /**
  * Creates an empty square grid of the specified size (default 4x4)

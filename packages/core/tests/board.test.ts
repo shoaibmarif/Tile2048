@@ -7,7 +7,7 @@ import {
   getHighestTile,
   getEmptyCells,
   spawnRandomTile,
-} from '../src/board.js';
+} from '../src/board';
 
 describe('Board Mechanics', () => {
   describe('createEmptyGrid', () => {

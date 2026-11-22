@@ -1,6 +1,8 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Sun, Moon, Zap, BarChart2, RotateCcw } from 'lucide-react';
-import { Theme } from '../hooks/useTheme.js';
+import { Theme } from '../hooks/useTheme';
 
 interface HeaderProps {
   score: number;

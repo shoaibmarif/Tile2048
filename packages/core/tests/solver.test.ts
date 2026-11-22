@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateBoard, getBestMove } from '../src/solver.js';
+import { evaluateBoard, getBestMove } from '../src/solver';
 
 describe('AI Solver & Heuristics', () => {
   it('evaluates boards with more empty cells and corner max higher', () => {

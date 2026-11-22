@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Undo2, Sparkles, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, Play, Pause } from 'lucide-react';
 import { MoveDirection, AIHint } from '@2048/core';

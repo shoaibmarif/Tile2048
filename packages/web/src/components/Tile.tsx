@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Tile as TileType } from '@2048/core';
 

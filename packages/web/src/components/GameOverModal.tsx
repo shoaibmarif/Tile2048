@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { Trophy, Frown, RotateCcw, Play } from 'lucide-react';

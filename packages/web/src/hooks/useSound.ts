@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { sound } from '../utils/soundEffects.js';
+import { sound } from '../utils/soundEffects';
 
 export function useSound() {
   const [muted, setMuted] = useState<boolean>(() => {

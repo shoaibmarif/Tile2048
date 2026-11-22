@@ -1,4 +1,4 @@
-import { GameStats, Grid } from './types.js';
+import { GameStats, Grid } from './types';
 
 const STORAGE_KEYS = {
   BEST_SCORE: '2048_best_score',

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Game2048 } from '../src/game.js';
+import { Game2048 } from '../src/game';
 
 describe('Game2048 State Machine', () => {
   it('initializes with 2 tiles and score 0', () => {
