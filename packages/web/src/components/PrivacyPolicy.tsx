@@ -1,37 +1,15 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, Lock, EyeOff, Database } from 'lucide-react';
 
 export const PrivacyPolicy: React.FC = () => {
-  useEffect(() => {
-    // Rule D: Ensure noindex, follow on /privacy to prevent SERP cannibalization
-    let meta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
-    let created = false;
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.name = 'robots';
-      document.head.appendChild(meta);
-      created = true;
-    }
-    const prevContent = meta.content;
-    meta.content = 'noindex, follow';
-
-    return () => {
-      if (created && meta) {
-        meta.remove();
-      } else if (meta) {
-        meta.content = prevContent || 'index, follow';
-      }
-    };
-  }, []);
-
   return (
     <article className="w-full max-w-3xl mx-auto py-8 px-4 text-slate-800 dark:text-slate-200">
       <Link
         href="/"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-600 mb-8 transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-semibold text-amber-500 hover:text-amber-600 mb-8 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 rounded px-1"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Tile 2048</span>
@@ -51,92 +29,80 @@ export const PrivacyPolicy: React.FC = () => {
       </header>
 
       <div className="space-y-6 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-400">
-        <p>
-          This Privacy Policy outlines how <strong>Tile 2048</strong> (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) handles your data when you visit our website at{' '}
-          <a
-            href="https://tile2048.netlify.app/"
-            className="text-amber-500 hover:underline font-semibold"
-          >
-            https://tile2048.netlify.app/
-          </a>{' '}
-          or use our Google Chrome Extension.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
-          <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <Lock className="w-5 h-5 text-indigo-500 mb-2" />
-            <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">Zero Tracking</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">No third-party tracking scripts, cookies, or fingerprinting.</p>
-          </div>
-          <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <Database className="w-5 h-5 text-amber-500 mb-2" />
-            <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">Local-Only Storage</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Scores, high score, and themes stay exclusively in your browser.</p>
-          </div>
-          <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <EyeOff className="w-5 h-5 text-emerald-500 mb-2" />
-            <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">100% Offline</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">The entire game engine and AI run in-memory on your CPU.</p>
-          </div>
-        </div>
-
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">1. Information Collection and Storage</h2>
+        <section className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <Lock className="w-4 h-4 text-amber-500" />
+            <span>1. Zero Personal Data Collection</span>
+          </h2>
           <p>
-            We believe in total user privacy. We do not collect, store, or transmit any personally identifiable information (PII). Game data such as your current score, best score, move count, and preferred visual theme are stored strictly on your device using HTML5 <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">localStorage</code> or Chrome Extension <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">chrome.storage.local</code>.
+            Tile 2048 is engineered as a privacy-first, client-side web application. We do not require registration, login, email addresses, names, phone numbers, or passwords. Your gameplay occurs entirely within your browser.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">2. Google Chrome Extension Privacy</h2>
+        <section className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <Database className="w-4 h-4 text-indigo-500" />
+            <span>2. Local Storage Usage</span>
+          </h2>
           <p>
-            The Tile 2048 Chrome Extension operates fully offline. It does not request access to your browsing history, web pages, or online accounts. Any permissions requested (such as <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">storage</code> and <code className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs">contextMenus</code>) are used solely to let you launch and save the game inside the extension popup.
+            The game uses your browser&apos;s native <code className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono text-xs">localStorage</code> solely to remember your high score, current board state, theme preference (dark, classic, neon), and audio mute state. This data never leaves your device and is never transmitted to any external server.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">3. Third-Party Services</h2>
+        <section className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+            <EyeOff className="w-4 h-4 text-emerald-500" />
+            <span>3. No Third-Party Tracking Cookies</span>
+          </h2>
           <p>
-            Our web application is statically hosted on Netlify at{' '}
-            <a
-              href="https://tile2048.netlify.app/"
-              className="text-amber-500 hover:underline font-semibold"
-            >
-              tile2048.netlify.app
-            </a>. Netlify may process standard server access logs (such as IP addresses and request timestamps) strictly for security and abuse prevention. We do not integrate third-party analytics (such as Google Analytics) or advertising networks.
+            We do not use advertising networks, behavioral tracking cookies, or commercial analytics scripts. Google Analytics (gtag.js) is configured strictly with anonymized IP and minimal telemetry to monitor aggregate site health and uptime.
           </p>
         </section>
 
-        <section className="space-y-3">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">4. Contact Information</h2>
+        <section className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+            4. Offline Capability
+          </h2>
           <p>
-            If you have questions regarding this Privacy Policy or Tile 2048, you can reach out via GitHub at{' '}
-            <a
-              href="https://github.com/shoaibmarif"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-amber-500 hover:underline font-semibold"
-            >
-              github.com/shoaibmarif
-            </a>, explore my portfolio at{' '}
+            Once loaded, Tile 2048 can run completely offline without an active internet connection. All game mechanics, AI calculations, and synthesized audio run in-memory inside your device&apos;s browser sandbox.
+          </p>
+        </section>
+
+        <section className="p-5 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+            5. Contact Information
+          </h2>
+          <p>
+            If you have questions about this privacy policy or the Tile 2048 project, you can contact creator Shoaib M. Arif via{' '}
             <a
               href="https://shoaibarif.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-amber-500 hover:underline font-semibold"
             >
-              shoaibarif.vercel.app
-            </a>, or connect with me on LinkedIn at{' '}
+              portfolio
+            </a>{' '}
+            or on{' '}
             <a
-              href="https://www.linkedin.com/in/shoaibmarif/"
+              href="https://github.com/shoaibmarif"
               target="_blank"
               rel="noopener noreferrer"
               className="text-amber-500 hover:underline font-semibold"
             >
-              linkedin.com/in/shoaibmarif
+              GitHub
             </a>.
           </p>
         </section>
+      </div>
+
+      <div className="mt-12 text-center">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-md shadow-amber-500/20 transition-all focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:outline-none"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Return to Tile 2048</span>
+        </Link>
       </div>
     </article>
   );

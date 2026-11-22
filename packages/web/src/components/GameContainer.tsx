@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import dynamic from 'next/dynamic';
 import {
   Game2048,
   MoveDirection,
@@ -22,16 +23,29 @@ import { Header } from './Header';
 import { Board } from './Board';
 import { Controls } from './Controls';
 import { GameOverModal } from './GameOverModal';
-import { StatsModal } from './StatsModal';
 
-export const GameContainer: React.FC = () => {
+// Code-split non-critical modal to reduce initial JavaScript bundle size
+const StatsModal = dynamic(
+  () => import('./StatsModal').then((mod) => mod.StatsModal),
+  { ssr: false }
+);
+
+interface GameContainerProps {
+  initialSize?: number;
+  initialAutoPlay?: boolean;
+}
+
+export const GameContainer: React.FC<GameContainerProps> = ({
+  initialSize = 4,
+  initialAutoPlay = false,
+}) => {
   const { theme, cycleTheme } = useTheme();
   const { muted, toggleSound, sound } = useSound();
 
-  // Instantiate Game2048 engine (starts with 0 best score for SSR determinism)
+  // Instantiate Game2048 engine (starts with initialSize and 0 best score for SSR determinism)
   const gameRef = useRef<Game2048 | null>(null);
   if (!gameRef.current) {
-    gameRef.current = new Game2048(4, 0);
+    gameRef.current = new Game2048(initialSize, 0);
   }
   const game = gameRef.current;
 
@@ -46,7 +60,7 @@ export const GameContainer: React.FC = () => {
     highestTile: 0,
     totalMoves: 0,
   }));
-  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(initialAutoPlay);
 
   // Auto-play interval ref
   const autoPlayTimerRef = useRef<number | null>(null);
@@ -60,6 +74,15 @@ export const GameContainer: React.FC = () => {
     }
     setStats(loadStoredStats());
   }, [game]);
+
+  // Adjust board size if initialSize prop changes
+  useEffect(() => {
+    if (initialSize && initialSize !== game.getState().size) {
+      const newState = game.changeSize(initialSize);
+      setGameState(newState);
+      setHint(null);
+    }
+  }, [initialSize, game]);
 
   // Update stats on game won or game over
   useEffect(() => {
@@ -232,6 +255,14 @@ export const GameContainer: React.FC = () => {
 
   return (
     <div className="w-full">
+      {/* Accessible skip link for keyboard navigation */}
+      <a
+        href="#game-controls"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-amber-500 focus:text-white focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-300 font-bold text-xs"
+      >
+        Skip to game controls
+      </a>
+
       {/* Main Header */}
       <Header
         score={gameState.score}
@@ -252,17 +283,19 @@ export const GameContainer: React.FC = () => {
       />
 
       {/* Interactive Controls (Undo, AI Hint, Grid Sizes, D-Pad) */}
-      <Controls
-        canUndo={gameState.canUndo}
-        onUndo={handleUndo}
-        onGetHint={handleGetHint}
-        hint={hint}
-        size={gameState.size}
-        onChangeSize={handleChangeSize}
-        onMove={handleMove}
-        isAutoPlaying={isAutoPlaying}
-        onToggleAutoPlay={handleToggleAutoPlay}
-      />
+      <div id="game-controls">
+        <Controls
+          canUndo={gameState.canUndo}
+          onUndo={handleUndo}
+          onGetHint={handleGetHint}
+          hint={hint}
+          size={gameState.size}
+          onChangeSize={handleChangeSize}
+          onMove={handleMove}
+          isAutoPlaying={isAutoPlaying}
+          onToggleAutoPlay={handleToggleAutoPlay}
+        />
+      </div>
 
       {/* Modals */}
       <GameOverModal
@@ -273,16 +306,18 @@ export const GameContainer: React.FC = () => {
         onContinue={handleContinueAfterWin}
       />
 
-      <StatsModal
-        isOpen={statsOpen}
-        onClose={() => setStatsOpen(false)}
-        stats={stats}
-        currentScore={gameState.score}
-        currentHighestTile={Math.max(...gameState.board.flat())}
-        currentMoves={gameState.moveCount}
-        boardSize={gameState.size}
-        onResetStats={handleResetStats}
-      />
+      {statsOpen && (
+        <StatsModal
+          isOpen={statsOpen}
+          onClose={() => setStatsOpen(false)}
+          stats={stats}
+          currentScore={gameState.score}
+          currentHighestTile={Math.max(...gameState.board.flat())}
+          currentMoves={gameState.moveCount}
+          boardSize={gameState.size}
+          onResetStats={handleResetStats}
+        />
+      )}
     </div>
   );
 };

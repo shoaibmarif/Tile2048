@@ -1,13 +1,22 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import Script from 'next/script';
 import '../index.css';
+
+// Self-host Google Fonts locally at build time for optimal Core Web Vitals (zero layout shift, no render-blocking requests)
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-sans',
+  weight: ['400', '500', '600', '700', '800', '900'],
+});
 
 export const viewport: Viewport = {
   themeColor: '#090d16',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5, // WCAG 2.2: allow user scaling for accessibility
+  userScalable: true,
 };
 
 export const metadata: Metadata = {
@@ -31,9 +40,11 @@ export const metadata: Metadata = {
     'number puzzle',
     'sliding block puzzle',
     '2048 solver',
+    'expectimax 2048',
   ],
   authors: [{ name: 'Shoaib M. Arif', url: 'https://shoaibarif.vercel.app/' }],
   creator: 'Shoaib M. Arif',
+  publisher: 'Tile 2048',
   alternates: {
     canonical: 'https://tile2048.netlify.app/',
   },
@@ -44,12 +55,13 @@ export const metadata: Metadata = {
     description:
       'Play Tile 2048 online for free. Slide tiles, merge numbers, and reach the 2048 tile! Featuring AI hints, unlimited undo, 3x3 to 6x6 grids, dark mode, and offline play.',
     siteName: 'Tile 2048',
+    locale: 'en_US',
     images: [
       {
         url: 'https://tile2048.netlify.app/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Tile 2048 preview',
+        alt: 'Tile 2048 game preview banner',
       },
     ],
   },
@@ -183,15 +195,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className={`dark ${inter.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
-        {/* Google tag (gtag.js) */}
+        {/* Google tag (gtag.js) - loaded afterInteractive so it never blocks FCP/LCP */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-FGD52VQR87"
           strategy="afterInteractive"
@@ -210,7 +216,15 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-zinc-100 min-h-screen antialiased selection:bg-amber-400 selection:text-black">
+      <body className={`${inter.className} bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-zinc-100 min-h-screen antialiased selection:bg-amber-400 selection:text-black`}>
+        {/* WCAG Skip to Main Content Link */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-amber-500 focus:text-white focus:rounded-xl focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-amber-300 font-bold text-xs"
+        >
+          Skip to main content
+        </a>
+
         {/* Rule C: Zero-FOUC Pre-Rendered <noscript> SEO Block for Googlebot */}
         <noscript>
           <div

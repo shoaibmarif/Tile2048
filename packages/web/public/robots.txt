@@ -1,11 +1,15 @@
 User-agent: *
 Allow: /
+Disallow: /private/
+Disallow: /api/
 
 User-agent: Googlebot
 Allow: /
+Disallow: /private/
+Disallow: /api/
 
 User-agent: Googlebot-Image
 Allow: /
 
-Host: https://tile2048.netlify.app/
+Host: https://tile2048.netlify.app
 Sitemap: https://tile2048.netlify.app/sitemap.xml

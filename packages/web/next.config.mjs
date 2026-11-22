@@ -6,6 +6,8 @@ const nextConfig = {
     unoptimized: true,
   },
   trailingSlash: false,
+  poweredByHeader: false,
+  reactStrictMode: true,
 };
 
 export default nextConfig;
