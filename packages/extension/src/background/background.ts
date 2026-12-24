@@ -19,9 +19,9 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.contextMenus.onClicked.addListener((info) => {
   if (info.menuItemId === 'open-2048-game') {
-    chrome.tabs.create({ url: 'https://tile2048.netlify.app/' });
+    chrome.tabs.create({ url: 'https://tile2048.vercel.app/' });
   } else if (info.menuItemId === 'open-2048-rules') {
-    chrome.tabs.create({ url: 'https://tile2048.netlify.app/#how-to-play' });
+    chrome.tabs.create({ url: 'https://tile2048.vercel.app/#how-to-play' });
   }
 });
 
