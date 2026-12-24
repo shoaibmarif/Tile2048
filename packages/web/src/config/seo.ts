@@ -23,7 +23,7 @@ export interface FAQItem {
 export const SITE_CONFIG = {
   name: 'Tile 2048',
   legalName: 'Tile 2048 Web Application',
-  url: 'https://tile2048.netlify.app',
+  url: 'https://tile2048.vercel.app',
   defaultTitle: 'Tile 2048 — Play Classic 2048 Online Free with AI Hints & Undo',
   titleTemplate: '%s — Tile 2048',
   defaultDescription:
@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
   githubUrl: 'https://github.com/shoaibmarif',
   linkedinUrl: 'https://www.linkedin.com/in/shoaibmarif/',
   themeColor: '#090d16',
-  ogImage: 'https://tile2048.netlify.app/og-image.png',
+  ogImage: 'https://tile2048.vercel.app/og-image.png',
   locale: 'en_US',
 };
 
