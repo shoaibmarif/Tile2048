@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://tile2048.netlify.app'),
+  metadataBase: new URL('https://tile2048.vercel.app'),
   title: {
     default: 'Tile 2048 — Play Classic 2048 Online Free with AI Hints & Undo',
     template: '%s — Tile 2048',
@@ -46,11 +46,11 @@ export const metadata: Metadata = {
   creator: 'Shoaib M. Arif',
   publisher: 'Tile 2048',
   alternates: {
-    canonical: 'https://tile2048.netlify.app/',
+    canonical: 'https://tile2048.vercel.app/',
   },
   openGraph: {
     type: 'website',
-    url: 'https://tile2048.netlify.app/',
+    url: 'https://tile2048.vercel.app/',
     title: 'Tile 2048 — Play Classic 2048 Online Free with AI Hints & Undo',
     description:
       'Play Tile 2048 online for free. Slide tiles, merge numbers, and reach the 2048 tile! Featuring AI hints, unlimited undo, 3x3 to 6x6 grids, dark mode, and offline play.',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: 'https://tile2048.netlify.app/og-image.png',
+        url: 'https://tile2048.vercel.app/og-image.png',
         width: 1200,
         height: 630,
         alt: 'Tile 2048 game preview banner',
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     title: 'Tile 2048 — Play Classic 2048 Online Free with AI Hints & Undo',
     description:
       'Play Tile 2048 online for free. Slide tiles, merge numbers, and reach the 2048 tile! Featuring AI hints, unlimited undo, 3x3 to 6x6 grids, dark mode, and offline play.',
-    images: ['https://tile2048.netlify.app/og-image.png'],
+    images: ['https://tile2048.vercel.app/og-image.png'],
   },
   icons: {
     icon: [
@@ -93,7 +93,7 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://tile2048.netlify.app/#website',
+      '@id': 'https://tile2048.vercel.app/#website',
       name: 'Tile 2048',
       alternateName: [
         'Tile 2048 Online',
@@ -102,18 +102,18 @@ const jsonLd = {
         'Play 2048',
         '2048 App',
       ],
-      url: 'https://tile2048.netlify.app/',
+      url: 'https://tile2048.vercel.app/',
       inLanguage: 'en-US',
       description:
         'Free, open-source 2048 puzzle game with undo, AI hints, multiple board sizes (3x3 to 6x6), dark mode, and offline play.',
-      image: 'https://tile2048.netlify.app/icon-512.png',
+      image: 'https://tile2048.vercel.app/icon-512.png',
       publisher: {
         '@type': 'Organization',
         name: 'Tile 2048',
-        url: 'https://tile2048.netlify.app/',
+        url: 'https://tile2048.vercel.app/',
         logo: {
           '@type': 'ImageObject',
-          url: 'https://tile2048.netlify.app/favicon-96x96.png',
+          url: 'https://tile2048.vercel.app/favicon-96x96.png',
           width: 96,
           height: 96,
         },
@@ -130,10 +130,10 @@ const jsonLd = {
     },
     {
       '@type': 'WebApplication',
-      '@id': 'https://tile2048.netlify.app/#webapp',
+      '@id': 'https://tile2048.vercel.app/#webapp',
       name: 'Tile 2048',
-      url: 'https://tile2048.netlify.app/',
-      image: 'https://tile2048.netlify.app/icon-512.png',
+      url: 'https://tile2048.vercel.app/',
+      image: 'https://tile2048.vercel.app/icon-512.png',
       applicationCategory: 'GameApplication',
       operatingSystem: 'All',
       browserRequirements: 'Requires JavaScript. Requires HTML5.',
@@ -150,7 +150,7 @@ const jsonLd = {
     },
     {
       '@type': 'FAQPage',
-      '@id': 'https://tile2048.netlify.app/#faq',
+      '@id': 'https://tile2048.vercel.app/#faq',
       mainEntity: [
         {
           '@type': 'Question',
