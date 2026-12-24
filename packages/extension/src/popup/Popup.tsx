@@ -192,7 +192,7 @@ export const Popup: React.FC = () => {
         </button>
 
         <a
-          href="https://tile2048.netlify.app/"
+          href="https://tile2048.vercel.app/"
           target="_blank"
           rel="noreferrer"
           className="btn"
