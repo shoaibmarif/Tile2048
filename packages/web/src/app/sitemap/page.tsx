@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Sitemap & Application Directory — Tile 2048',
   description: 'Explore all game modes, intelligent AI solvers, visual themes, strategy guides, and documentation in Tile 2048.',
   alternates: {
-    canonical: 'https://tile2048.netlify.app/sitemap',
+    canonical: 'https://tile2048.vercel.app/sitemap',
   },
   robots: {
     index: true,
