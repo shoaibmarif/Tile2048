@@ -11,5 +11,5 @@ Disallow: /api/
 User-agent: Googlebot-Image
 Allow: /
 
-Host: https://tile2048.netlify.app
-Sitemap: https://tile2048.netlify.app/sitemap.xml
+Host: https://tile2048.vercel.app
+Sitemap: https://tile2048.vercel.app/sitemap.xml
