@@ -3,7 +3,7 @@
   "name": "Tile 2048 - Classic Number Puzzle",
   "version": "1.0.0",
   "description": "Free, instant, 100% private in-browser Tile 2048 puzzle game with AI hints and undo.",
-  "homepage_url": "https://tile2048.netlify.app/",
+  "homepage_url": "https://tile2048.vercel.app/",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Play Tile 2048",
