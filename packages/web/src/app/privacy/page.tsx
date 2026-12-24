@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — Tile 2048',
   description: 'Privacy Policy for Tile 2048. 100% free, client-side, zero tracking or personal data collection.',
   alternates: {
-    canonical: 'https://tile2048.netlify.app/privacy',
+    canonical: 'https://tile2048.vercel.app/privacy',
   },
   robots: {
     index: false,
